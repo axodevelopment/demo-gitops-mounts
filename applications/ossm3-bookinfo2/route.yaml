@@ -4,7 +4,7 @@ metadata:
   name: bookinfo2-productpage
   namespace: bookinfo2
 spec:
-  host: bookinfo2.apps.snoaxolab.axodevelopment.dev
+  host: bookinfo2.apps.cluster-66vxp.dynamic.redhatworkshops.io
   to:
     kind: Service
     name: bookinfo2-gw-istio
