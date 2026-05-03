@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-bookinfo2-rollout
+  namespace: openshift-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/axodevelopment/demo-gitops-mounts
+    targetRevision: HEAD
+    path: live/demos/ossm-complete/module/module-rollouts/rollouts
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bookinfo2
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - ApplyOutOfSyncOnly=true
+    - RespectIgnoreDifferences=true
+  ignoreDifferences:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    jqPathExpressions:
+    - 'select(.metadata.labels["rollouts.argoproj.io/gatewayapi-canary"] == "in-progress") | .spec.rules'
+  - group: argoproj.io
+    kind: Rollout
+    jsonPointers:
+    - /spec/template/spec/containers/0/image

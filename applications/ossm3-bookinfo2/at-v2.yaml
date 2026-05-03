@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: reviews-success-rate
+  namespace: bookinfo2
+spec:
+  metrics:
+  - name: success-rate
+    interval: 15s
+    count: 3
+    successCondition: result[0] >= 0.95
+    failureLimit: 1
+    provider:
+      prometheus:
+        address: http://thanos-querier.openshift-monitoring.svc.cluster.local:9092
+        query: |
+          sum(
+            rate(
+              istio_requests_total{
+                destination_service_name="reviews-canary",
+                destination_service_namespace="bookinfo2",
+                response_code!~"5.*"
+              }[1m]
+            )
+          )
+          /
+          sum(
+            rate(
+              istio_requests_total{
+                destination_service_name="reviews-canary",
+                destination_service_namespace="bookinfo2"
+              }[1m]
+            )
+          )

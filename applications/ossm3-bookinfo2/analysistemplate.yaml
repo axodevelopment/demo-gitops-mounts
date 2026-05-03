@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: reviews-success-rate
+  namespace: bookinfo2
+spec:
+  metrics:
+  - name: reviews-canary-health
+    interval: 15s
+    initialDelay: 10s
+    count: 3
+    failureLimit: 1
+    provider:
+      web:
+        url: "http://reviews-canary.bookinfo2.svc.cluster.local:9080/reviews/1"
+        method: GET

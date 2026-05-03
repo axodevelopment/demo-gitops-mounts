@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: bookinfo2-productpage
+  namespace: bookinfo2
+spec:
+  host: bookinfo2.apps.snoaxolab.axodevelopment.dev
+  to:
+    kind: Service
+    name: bookinfo2-gw-istio
+  port:
+    targetPort: 80
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Allow
+  wildcardPolicy: None
