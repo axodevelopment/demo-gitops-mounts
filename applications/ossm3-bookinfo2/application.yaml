@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/axodevelopment/demo-gitops-mounts
     targetRevision: HEAD
-    path: live/demos/ossm-complete/module/module-rollouts/rollouts
+    path: applications/ossm3-bookinfo2
   destination:
     server: https://kubernetes.default.svc
     namespace: bookinfo2
